@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Be My Valentine? 💘</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Decorative animated background layer -->
+  <div class="bg" aria-hidden="true">
+    <div class="sparkles" id="sparkles"></div>
+    <div class="hearts" id="hearts"></div>
+    <div class="glow" aria-hidden="true"></div>
+  </div>
+
+  <!-- Celebration canvas (used on YES screen) -->
+  <canvas id="celebrationCanvas" aria-hidden="true"></canvas>
+
+  <!-- Music toggle (optional) -->
+  <button class="musicToggle" id="musicToggle" aria-label="Toggle background music">
+    🎵
+  </button>
+
+  <!-- Audio: replace assets/audio/song.mp3 with your song (keep it light/romantic) -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="assets/audio/song.mp3" type="audio/mpeg" />
+  </audio>
+
+  <main class="app" role="main">
+    <!-- SCREEN 1: Opening -->
+    <section class="screen active" id="screen-opening" data-screen>
+      <div class="card">
+        <p class="kicker">Hi LOVE!!! 💕</p>
+
+        <!-- Typing text animation target -->
+        <h1 class="title">
+          <span id="typeTarget">Sana magustuhan mo ginawa ko ✨</span>
+        </h1>
+
+        <p class="subtitle">
+          Exit mo na lang kung ayaw mo. iyak na lang ako 🥺
+        </p>
+
+        <button class="btn primary big" id="btnStart">
+          pindot mo please →
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: Story -->
+    <section class="screen" id="screen-story" data-screen>
+      <div class="card wide">
+        <div class="storyHeader">
+          <h2 class="sectionTitle">Picture muna 📖</h2>
+          <div class="dots" id="storyDots" aria-label="Story progress"></div>
+        </div>
+
+        <!-- Frame container (tap anywhere on the image to advance) -->
+        <button class="frame" id="frameButton" aria-label="Story frame (tap to continue)">
+          <!-- Replace these placeholder images with your own in /assets/frames/ -->
+          <img id="frameImage" alt="Story frame" />
+          <div class="frameOverlay" aria-hidden="true"></div>
+        </button>
+
+        <p class="caption" id="frameCaption"></p>
+
+        <div class="storyControls">
+          <button class="btn ghost" id="btnPrev">← Back</button>
+          <button class="btn primary" id="btnNext">Next →</button>
+        </div>
+
+        <p class="hint">
+          Tip: Tap the picture, press Next, or scroll down 🙂
+        </p>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: Interactive -->
+    <section class="screen" id="screen-play" data-screen>
+      <div class="card">
+        <h2 class="sectionTitle">Laro ka muna😈</h2>
+        <p class="subtitle">
+          Catch mo yung button tulad ng pag huli mo sa puso ko👀
+        </p>
+
+        <div class="playArea" id="playArea" aria-label="Play area">
+          <button class="btn primary" id="runawayBtn">
+            Catch me 💞
+          </button>
+        </div>
+
+        <p class="hint" id="playHint">
+          (Kaya mo yan love mahuhuli mo yan)
+        </p>
+
+        <button class="btn ghost" id="btnToQuestion">
+          pwede mag skip
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: The Question -->
+    <section class="screen" id="screen-question" data-screen>
+      <div class="card">
+        <h2 class="bigQuestion">Will you be my Valentine? 💘</h2>
+        <p class="subtitle">
+          Di naman sa pinpressure kita pero sana mag yes ka 🥺💖
+        </p>
+
+        <div class="choiceRow">
+          <button class="btn primary big" id="yesBtn">Yes 💖</button>
+          <button class="btn danger big" id="noBtn">No 😢</button>
+        </div>
+
+        <p class="hint" id="noHint">
+          (Masyado naman na ata malala pag nag NO ka 😉)
+        </p>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: YES -->
+    <section class="screen" id="screen-yes" data-screen>
+      <div class="card wide">
+        <h2 class="sectionTitle">YAYYYYY 💞💞💞</h2>
+        <p class="subtitle">
+          Thank you so much My boss!!🥰
+        </p>
+
+        <div class="finalMessage">
+          <p>
+            I love you BEAutiful!🥰🥰🥰
+          </p>
+          <p class="signature">— Your Valentine 💘 a.k.a dwight wamos</p>
+        </div>
+
+        <!-- Optional slideshow: replace images in /assets/photos/ -->
+        <div class="slideshow" aria-label="Photo slideshow">
+          <img id="slideImage" alt="Slideshow photo" />
+          <div class="slideControls">
+            <button class="btn ghost" id="slidePrev">←</button>
+            <button class="btn ghost" id="slideNext">→</button>
+          </div>
+        </div>
+
+        <button class="btn primary" id="btnReplay">
+          try mo ulit para ka kunyari kinikilig ka ✨
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
